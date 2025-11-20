@@ -1,0 +1,51 @@
+// List of words to guess from
+const words = ["apple", "banana", "orange", "grape", "kiwi"];
+let currentWord = "";
+let wordDisplay = "";
+let wrongGuesses = [];
+let score = 0;
+
+function startGame() {
+    currentWord = words[Math.floor(Math.random() * words.length)];
+    wordDisplay = "_".repeat(currentWord.length);
+    wrongGuesses = [];
+    score = 0;
+    
+    document.getElementById("word-display").textContent = wordDisplay;
+    document.getElementById("wrong-guesses").textContent = "Wrong Guesses: ";
+    document.getElementById("score").textContent = "Score: " + score;
+    document.getElementById("message").textContent = "";
+}
+
+function guessLetter() {
+    const input = document.getElementById("letter-input").value;
+    if (!input || input.length !== 1) {
+        return;
+    }
+    
+    const guess = input.toLowerCase();
+    let updatedWordDisplay = wordDisplay;
+    
+    if (currentWord.includes(guess)) {
+        for (let i = 0; i < currentWord.length; i++) {
+            if (currentWord[i] === guess) {
+                updatedWordDisplay = updatedWordDisplay.substr(0, i) + guess + updatedWordDisplay.substr(i + 1);
+            }
+        }
+        wordDisplay = updatedWordDisplay;
+        document.getElementById("word-display").textContent = wordDisplay;
+        score += 10;
+    } else {
+        wrongGuesses.push(guess);
+        document.getElementById("wrong-guesses").textContent = "Wrong Guesses: " + wrongGuesses.join(", ");
+        score -= 5;
+    }
+
+    document.getElementById("score").textContent = "Score: " + score;
+
+    if (wordDisplay === currentWord) {
+        document.getElementById("message").textContent = "Congratulations! You've guessed the word!";
+    }
+}
+
+startGame(); // Start a game when the page loads
